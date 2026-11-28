@@ -3,333 +3,414 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<title>機車保養記</title>
+<title>愛車日誌</title>
 <style>
-:root{color-scheme:light dark;--bg:#f2f3f5;--card:#fff;--tx:#0b0d10;--mut:#4a5058;--bd:#b9bfc7;--ac:#0a4fd6;--acon:#fff;
---red:#c4161c;--yel:#ffc400;--grn:#1b7a32;--ron:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#101214;--card:#1b1e22;--tx:#f4f6f8;--mut:#b4bbc4;--bd:#4a5058;--ac:#8db4ff;--acon:#0b0d10;
---red:#ff6b6b;--yel:#ffd54f;--grn:#5fdc7a;--ron:#0b0d10}}
+:root{color-scheme:light dark;--bg:#eef0f3;--s1:#fff;--s2:#e1e5ea;--tx:#0d1015;--mut:#4b5361;--bd:#c4cad3;--ac:#d9560a;--acon:#fff;--red:#c4161c;--yel:#f2b800;--grn:#14803a;--ron:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1014;--s1:#171a21;--s2:#262c37;--tx:#f5f6f8;--mut:#a9b1bd;--bd:#2f3540;--ac:#ff7a1a;--acon:#111;--red:#ff5a5f;--yel:#ffc400;--grn:#35d07f;--ron:#0e1014}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 system-ui,"Noto Sans TC",sans-serif;
-padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom))}
-header{padding:16px 16px 8px}
-.lbl{font-size:15px;color:var(--mut);font-weight:600}
-.odo{display:flex;align-items:center;gap:8px;margin-top:4px}
-.odo input{flex:1;min-width:0;font-size:40px;font-weight:800;height:68px;text-align:right}
-.odo span{font-weight:700;color:var(--mut)}
-.sub{font-size:14px;color:var(--mut);margin-top:4px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,"Noto Sans TC",sans-serif;max-width:560px;margin:auto;padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom))}
 main{padding:0 16px}
-input,select{width:100%;font:inherit;font-size:19px;min-height:54px;padding:8px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
-label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
-.btn{font:inherit;font-weight:700;font-size:18px;min-height:54px;padding:0 18px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
-.btn.pri{background:var(--ac);color:var(--acon);border-color:var(--ac)}
-.btn.danger{color:var(--red);border-color:var(--red)}
-.btn.ghost{background:transparent;width:100%;margin-top:8px}
-.card{background:var(--card);border:2px solid var(--bd);border-left-width:10px;border-radius:14px;padding:12px 14px;margin-top:12px}
-.card.l2{border-left-color:var(--red)}.card.l1{border-left-color:var(--yel)}.card.l0{border-left-color:var(--grn)}.card.l-1{border-left-color:var(--bd)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--bd);background:var(--s1);color:var(--tx);font:700 16px system-ui}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--acon)}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-top:12px}
+.card h3{margin:0 0 8px;font-size:17px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.row b{font-size:21px}
-.pill{font-weight:800;font-size:14px;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.p2{background:var(--red);color:var(--ron)}.p1{background:var(--yel);color:#000}.p0{background:var(--grn);color:var(--ron)}.p-1{background:var(--bd);color:var(--tx)}
-.big{font-size:20px;font-weight:700;margin-top:4px}
-.mut{color:var(--mut)}.sm{font-size:14px;margin-top:4px}
+.mut{color:var(--mut)}.sub{color:var(--mut);font-size:14px;margin-top:8px}
+.vn{font-size:26px;font-weight:800}
+.ibtn{width:48px;height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:22px}
+.digits{display:flex;gap:4px;align-items:center;margin:12px 0}
+.digits b{font:800 36px/1 ui-monospace,Consolas,monospace;background:#0b0c0f;color:#ffb347;padding:8px 7px;border-radius:7px;box-shadow:inset 0 -3px 0 #000a}
+.digits span{margin-left:6px;font-weight:700;color:var(--mut)}
+.odoRow{display:grid;grid-template-columns:1fr auto;gap:8px}
+input,select{width:100%;font:inherit;font-size:19px;min-height:54px;padding:8px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px;color:var(--mut)}
+.btn{font:700 17px system-ui;min-height:52px;padding:0 18px;border-radius:12px;border:2px solid var(--bd);background:var(--s1);color:var(--tx)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acon)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.ghost{width:100%;margin-top:10px;background:transparent}
+.seg{display:flex;gap:6px;margin-top:12px}
+.seg div{min-width:60px;padding:10px 8px;border-radius:12px;font-weight:700;text-align:center;font-size:14px}
+.seg b{font-size:22px;display:block}
+.s2{background:var(--red);color:var(--ron)}.s1{background:var(--yel);color:#000}.s0{background:var(--grn);color:var(--ron)}
+.fp{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.fp div{flex:1;border:1px solid var(--bd);background:var(--s1);border-radius:12px;padding:6px 8px;text-align:center}
+.fp div.on{border:2px solid var(--ac)}.fp span{display:block;font-size:13px;color:var(--mut)}.fp b{font-size:20px}
+.fp small{align-self:center;color:var(--mut);font-size:12px;max-width:64px}
+.nm{font-size:20px}
+.pill{font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px}
+.p2{background:var(--red);color:var(--ron)}.p1{background:var(--yel);color:#000}.p0{background:var(--grn);color:var(--ron)}.p-1{background:var(--s2);color:var(--mut)}
+.bar{height:12px;border-radius:6px;background:var(--s2);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;border-radius:6px}
+.f2{background:var(--red)}.f1{background:var(--yel)}.f0{background:var(--grn)}
+.big{font-size:19px;font-weight:700}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.acts .btn{min-height:48px;font-size:16px}
-.banner{margin-top:8px;padding:10px 12px;border-radius:12px;border:2px solid var(--yel);font-weight:600}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sum .card{border-left-width:2px;margin-top:0}
-.sum b{font-size:26px;display:block}
-h2{font-size:19px;margin:20px 0 4px}
-.hist{border-bottom:1px solid var(--bd);padding:10px 0;display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
-.hist .btn{min-height:40px;font-size:14px;padding:0 10px}
-.fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:5;min-height:60px;padding:0 26px;border-radius:30px;border:0;
-background:var(--ac);color:var(--acon);font:800 20px system-ui;box-shadow:0 4px 14px #0006}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:2px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:4}
-nav button{font:700 16px system-ui;min-height:62px;border:0;background:none;color:var(--mut)}
-nav button[aria-current=true]{color:var(--ac);box-shadow:inset 0 4px 0 var(--ac)}
-dialog{margin:auto 0 0;width:100%;max-width:none;max-height:92dvh;border:0;border-radius:20px 20px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);color:var(--tx)}
-dialog::backdrop{background:#000a}
-dialog h3{margin:8px 0 0;font-size:22px}
+.acts .btn{min-height:46px;font-size:15px}
+.total{font:800 38px/1.1 system-ui;margin:2px 0 10px}
+.sbar{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:2px;background:var(--s2)}
+.sbar i{display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.leg u{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpis div{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center}
+.kpis span{display:block;font-size:12px;color:var(--mut)}.kpis b{font-size:17px}
+svg{width:100%;height:auto;display:block}
+.gl{stroke:var(--bd)}.ax{fill:var(--mut);font-size:10px}.lb{fill:var(--tx);font-size:10px;font-weight:700}
+.lr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.lr i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px}
+.lm{flex:1;min-width:0}.lm b{display:block}.lm span{font-size:13px;color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.la{font-weight:800}
+.x{width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:18px}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;min-height:60px;padding:0 26px;border-radius:30px;border:0;background:var(--ac);color:var(--acon);font:800 20px system-ui;box-shadow:0 6px 18px #0007}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav button{font:700 13px system-ui;min-height:66px;border:0;background:none;color:var(--mut)}
+nav button span{display:block;font-size:22px}
+nav button[aria-current=true]{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+dialog{margin:auto 0 0;width:100%;max-width:560px;margin-inline:auto;max-height:92dvh;border:0;border-radius:22px 22px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);color:var(--tx)}
+dialog::backdrop{background:#000b}
+dialog h3{margin:8px 0 4px;font-size:22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.c2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c2 .chip{min-height:40px;font-size:15px;padding:0 12px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>
-  <div class="lbl">目前總里程</div>
-  <div class="odo">
-    <input id="odo" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="目前總里程">
-    <span>km</span>
-    <button class="btn pri" id="odoBtn">更新</button>
-  </div>
-  <div class="sub" id="odoSub"></div>
-</header>
-
+<div id="chips" class="chips"></div>
 <main>
   <section id="v-home">
-    <div id="warn"></div>
-    <div id="list"></div>
-    <button class="btn ghost" id="addItem">＋ 新增保養項目</button>
+    <div id="hero"></div><div id="alerts"></div><div id="fp"></div><div id="list"></div>
+    <button class="btn ghost" data-act="newItem">＋ 新增保養項目</button>
   </section>
-
-  <section id="v-stats" hidden>
-    <div class="sum" style="margin-top:12px">
-      <div class="card"><span class="mut">本月花費</span><b id="mSum"></b></div>
-      <div class="card"><span class="mut">今年累計</span><b id="ySum"></b></div>
-    </div>
-    <h2>各項目累計</h2>
-    <div id="perItem"></div>
-    <h2>歷史明細</h2>
-    <select id="fItem" aria-label="篩選項目"></select>
-    <div id="hist"></div>
-  </section>
-
-  <section id="v-data" hidden>
-    <h2>資料備份</h2>
-    <p class="mut">資料只存在這支手機的瀏覽器裡。清除 Chrome 資料或解除安裝前，請先匯出備份。</p>
-    <p class="mut" id="lastExp"></p>
-    <button class="btn pri" id="exp" style="width:100%">匯出 JSON 備份檔</button>
-    <button class="btn ghost" id="imp">匯入還原</button>
-    <input type="file" id="file" accept="application/json,.json" hidden>
-    <h2>安裝到主畫面</h2>
-    <p class="mut">Chrome 右上角選單 → 「安裝應用程式」或「加到主畫面」，之後會以全螢幕開啟，離線也能使用。</p>
-    <p class="mut" id="persist"></p>
+  <section id="v-stats" hidden><div id="stats"></div></section>
+  <section id="v-log" hidden><div id="fchips" class="c2" style="margin-top:12px"></div><div id="logs"></div></section>
+  <section id="v-set" hidden>
+    <div class="card"><h3>🔔 到期通知</h3><div class="mut" id="notifSt"></div>
+      <button class="btn pri ghost" data-act="notif">開啟通知</button>
+      <p class="sub">開啟後，打開 App 時若有項目過期或快到期會跳出通知；「依時間」的項目（如強制險）在已安裝的 Chrome PWA 上也會嘗試背景提醒，但時間由 Android 決定，不保證準時。里程要你更新後才能判斷。</p></div>
+    <div class="card"><h3>⛽ 中油油價</h3><div class="mut" id="priceSt"></div>
+      <p class="sub">油價由 GitHub 每天自動抓取中油公開資料，App 開啟時讀取；沒有資料時仍可手動輸入單價。</p></div>
+    <div class="card"><h3>💾 資料備份</h3>
+      <p class="sub" style="margin-top:0">資料只存在這支手機的瀏覽器裡，清除 Chrome 資料前請先匯出。</p><div class="mut" id="lastExp"></div>
+      <button class="btn pri ghost" data-act="exp">匯出 JSON 備份檔</button>
+      <button class="btn ghost" data-act="imp">匯入還原</button>
+      <input type="file" id="file" accept="application/json,.json" hidden></div>
   </section>
 </main>
-
-<button class="fab" id="fab">＋ 記一筆</button>
+<button class="fab" data-act="rec">＋ 記一筆</button>
 <nav>
-  <button data-v="home" aria-current="true">保養看板</button>
-  <button data-v="stats">花費統計</button>
-  <button data-v="data">備份</button>
+  <button data-act="tab" data-id="home" aria-current="true"><span>🏍️</span>看板</button>
+  <button data-act="tab" data-id="stats"><span>📊</span>圖表</button>
+  <button data-act="tab" data-id="log"><span>🧾</span>明細</button>
+  <button data-act="tab" data-id="set"><span>⚙️</span>設定</button>
 </nav>
 
-<dialog id="dRec">
-  <h3>記一筆</h3>
-  <label for="rItem">保養項目</label>
-  <select id="rItem"></select>
-  <div id="newBox" hidden>
-    <label for="nName">新項目名稱</label>
-    <input id="nName" type="text" placeholder="例如：電瓶、煞車皮">
-    <div class="two">
-      <div><label for="nKm">每幾 km（0＝不提醒）</label><input id="nKm" type="text" inputmode="numeric" pattern="[0-9]*" value="0"></div>
-      <div><label for="nMo">每幾個月（0＝不提醒）</label><input id="nMo" type="text" inputmode="numeric" pattern="[0-9]*" value="0"></div>
-    </div>
-  </div>
-  <div class="two">
-    <div><label for="rKm">當時里程 (km)</label><input id="rKm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
-    <div><label for="rCost">花費 (NT$)</label><input id="rCost" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0"></div>
-  </div>
-  <label for="rDate">日期</label>
-  <input id="rDate" type="date">
-  <label for="rNote">備註（機油品牌、車行…）</label>
-  <input id="rNote" type="text" autocomplete="off">
-  <div class="btns"><button class="btn" data-close>取消</button><button class="btn pri" id="rSave">儲存</button></div>
+<dialog id="dRec"><h3>記一筆</h3>
+  <div id="rcats" class="c2"></div>
+  <div id="nameBox"><label for="rName">項目名稱</label><input id="rName" type="text" autocomplete="off"><div id="rpick" class="c2"></div></div>
+  <div id="fuelBox" hidden>
+    <div class="two"><div><label for="rL">公升數</label><input id="rL" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="rP">每公升單價</label><input id="rP" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <button class="btn ghost" data-act="usePrice" id="upBtn">帶入中油牌價</button></div>
+  <div class="two"><div><label for="rKm">當時里程 km</label><input id="rKm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+  <div><label for="rCost">金額 NT$</label><input id="rCost" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div></div>
+  <label for="rDate">日期</label><input id="rDate" type="date">
+  <label for="rNote">備註</label><input id="rNote" type="text" autocomplete="off" placeholder="機油品牌、車行、加油站…">
+  <div class="btns"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="saveRec">儲存</button></div>
 </dialog>
 
-<dialog id="dItem">
-  <h3 id="iTitle">保養項目設定</h3>
-  <label for="iName">名稱</label>
-  <input id="iName" type="text">
-  <div class="two">
-    <div><label for="iKm">每幾 km（0＝不提醒）</label><input id="iKm" type="text" inputmode="numeric" pattern="[0-9]*"></div>
-    <div><label for="iMo">每幾個月（0＝不提醒）</label><input id="iMo" type="text" inputmode="numeric" pattern="[0-9]*"></div>
-  </div>
-  <div class="two">
-    <div><label for="iLastKm">上次保養里程</label><input id="iLastKm" type="text" inputmode="numeric" pattern="[0-9]*"></div>
-    <div><label for="iLastD">上次保養日期</label><input id="iLastD" type="date"></div>
-  </div>
-  <div class="btns"><button class="btn" data-close>取消</button><button class="btn pri" id="iSave">儲存</button></div>
-  <button class="btn danger ghost" id="iDel">刪除此項目</button>
+<dialog id="dItem"><h3 id="iTitle">保養項目</h3>
+  <label for="iName">名稱</label><input id="iName" type="text">
+  <label for="iCat">類別</label><select id="iCat"><option value="maint">保養</option><option value="fee">稅險</option><option value="repair">維修</option><option value="gear">配件</option><option value="other">其他</option></select>
+  <div class="two"><div><label for="iKm">每幾 km（0＝不提醒）</label><input id="iKm" type="text" inputmode="numeric" pattern="[0-9]*"></div>
+  <div><label for="iMo">每幾個月（0＝不提醒）</label><input id="iMo" type="text" inputmode="numeric" pattern="[0-9]*"></div></div>
+  <div class="two"><div><label for="iLastKm">上次里程</label><input id="iLastKm" type="text" inputmode="numeric" pattern="[0-9]*"></div>
+  <div><label for="iLastD">上次日期</label><input id="iLastD" type="date"></div></div>
+  <div class="btns"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="saveItem">儲存</button></div>
+  <button class="btn danger ghost" id="iDel" data-act="delItem">刪除此項目</button>
+</dialog>
+
+<dialog id="dV"><h3 id="vTitle">愛車資料</h3>
+  <label for="vName">車名（例如：小黑、勁戰六代）</label><input id="vName" type="text" autocomplete="off">
+  <label for="vModel">廠牌／型號（選填）</label><input id="vModel" type="text" autocomplete="off">
+  <div class="two"><div><label for="vDate">購買日期</label><input id="vDate" type="date"></div>
+  <div><label for="vPrice">購車價格 NT$</label><input id="vPrice" type="text" inputmode="numeric" pattern="[0-9]*"></div></div>
+  <div class="two"><div><label for="vBuyKm">買車時里程</label><input id="vBuyKm" type="text" inputmode="numeric" pattern="[0-9]*"></div>
+  <div><label for="vOdo">目前總里程</label><input id="vOdo" type="text" inputmode="numeric" pattern="[0-9]*"></div></div>
+  <label for="vFuel">常用汽油</label><select id="vFuel"><option>92</option><option selected>95</option><option>98</option></select>
+  <div class="btns"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="saveV">儲存</button></div>
+  <button class="btn danger ghost" id="vDel" data-act="delV">刪除這台車與全部紀錄</button>
 </dialog>
 
 <script>
-const K='moto:v1', $=id=>document.getElementById(id);
+const K='moto:v2',$=id=>document.getElementById(id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const mk=(name,kmInt,monthInt)=>({id:uid(),name,kmInt,monthInt,lastKm:null,lastDate:null});
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>iso(new Date());
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-const addM=(s,m)=>{const d=pd(s),day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()!==day)d.setDate(0);return d};
+const addM=(s,m)=>{const d=pd(s),k=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()!==k)d.setDate(0);return d};
 const days=d=>Math.round((d-pd(today()))/864e5);
-const num=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
-const money=n=>'NT$ '+n.toLocaleString('en-US');
+const int=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
+const flt=v=>parseFloat(String(v).replace(/[^\d.]/g,''))||0;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const money=n=>'NT$ '+fmt(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LBL={2:'需處理',1:'快到了',0:'正常','-1':'未設定'};
+const CATS={fuel:['加油','⛽','#2ec4ff'],maint:['保養','🔧','#ff7a1a'],repair:['維修','🛠️','#ff4d6d'],fee:['稅險','📄','#a78bfa'],gear:['配件','🎒','#34d399'],other:['其他','📦','#9aa4b2']};
+const BUY='#f5c518',LBL={2:'過期',1:'快到了',0:'正常','-1':'未設定'};
 
-function def(){return{odo:0,odoDate:today(),items:[mk('機油',1000,0),mk('齒輪油',3000,0),mk('空濾',6000,0),mk('輪胎',15000,0),mk('皮帶',20000,0),mk('強制險',0,12),mk('排氣定檢',0,12)],logs:[]}}
-function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.items)&&Array.isArray(s.logs))return s}catch(e){}return def()}
-let S=load();
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('儲存失敗，請先匯出備份。')}}
+const mkItem=(vid,name,cat,kmInt,monthInt)=>({id:uid(),vid,name,cat,kmInt,monthInt,lastKm:null,lastDate:null});
+const defItems=vid=>[['機油','maint',1000,0],['齒輪油','maint',3000,0],['空濾','maint',6000,0],['輪胎','maint',15000,0],['皮帶','maint',20000,0],['強制險','fee',0,12],['排氣定檢','fee',0,12]].map(a=>mkItem(vid,...a));
+const guess=n=>/險|定檢|稅/.test(n)?'fee':'maint';
+function fromV1(o){
+  const v={id:uid(),name:'我的機車',model:'',buyDate:'',buyPrice:0,buyKm:0,odo:o.odo||0,odoDate:o.odoDate||today(),fuel:'95'};
+  return{v:2,cur:v.id,vehicles:[v],items:o.items.map(i=>({...i,vid:v.id,cat:guess(i.name)})),
+    logs:(o.logs||[]).map(l=>({id:l.id,vid:v.id,cat:guess(l.name),name:l.name,km:l.km,cost:l.cost,date:l.date,note:l.note||''}))};
+}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.vehicles)return s}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('moto:v1'));if(o&&o.items)return fromV1(o)}catch(e){}
+  return{v:2,cur:null,vehicles:[],items:[],logs:[]};
+}
+let S=load(),P=null,fcat='all',rc='maint',editId=null,editVid=null;
+try{P=JSON.parse(localStorage.getItem('moto:prices'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('儲存失敗，請先匯出備份。')}};
+const V=()=>S.vehicles.find(v=>v.id===S.cur)||S.vehicles[0];
 
-/* 狀態計算：里程與日期兩種提醒取較嚴重者 */
-function calc(it){
-  const t=[];let lv=-1,ratio=9;
-  const add=(l,r,txt)=>{t.push(txt);lv=Math.max(lv,l);ratio=Math.min(ratio,r)};
-  if(it.kmInt>0&&it.lastKm!=null){
-    const r=it.lastKm+it.kmInt-S.odo;
-    add(r<0?2:r<100?1:0,r/it.kmInt,r<0?`已超過 ${(-r).toLocaleString()} km`:`還剩 ${r.toLocaleString()} km`);
+/* 到期計算：里程／時間取較嚴重者 */
+function calc(it,v){
+  const t=[];let lv=-1,f=0;
+  const add=(l,fr,x)=>{t.push(x);lv=Math.max(lv,l);f=Math.max(f,fr)};
+  if(it.kmInt>0&&it.lastKm!=null){const r=it.lastKm+it.kmInt-v.odo;add(r<0?2:r<100?1:0,1-r/it.kmInt,r<0?`超過 ${fmt(-r)} km`:`剩 ${fmt(r)} km`)}
+  if(it.monthInt>0&&it.lastDate){const r=days(addM(it.lastDate,it.monthInt));add(r<0?2:r<=14?1:0,1-r/(it.monthInt*30),r<0?`超過 ${-r} 天`:`剩 ${r} 天`)}
+  return{lv,t,f:Math.min(1,Math.max(0,f))};
+}
+
+/* ===== 看板 ===== */
+function renderHome(v){
+  $('hero').innerHTML=`<div class="card"><div class="row"><div><div class="vn">${esc(v.name)}</div><div class="mut">${esc(v.model||'')}</div></div><button class="ibtn" data-act="editV" aria-label="車輛設定">⚙</button></div>
+  <div class="digits">${String(v.odo).padStart(6,'0').split('').map(d=>`<b>${d}</b>`).join('')}<span>km</span></div>
+  <div class="odoRow"><input id="odoIn" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="輸入最新里程" autocomplete="off"><button class="btn pri" data-act="odo">更新</button></div></div>`;
+  const rows=S.items.filter(i=>i.vid===v.id).map(it=>({it,c:calc(it,v)})).sort((a,b)=>b.c.lv-a.c.lv||b.c.f-a.c.f);
+  const n=[2,1,0].map(l=>rows.filter(r=>r.c.lv===l).length);
+  $('alerts').innerHTML=(n[0]+n[1]+n[2]?`<div class="seg">${[[2,'過期'],[1,'快到了'],[0,'正常']].map(([l,t],i)=>n[i]?`<div class="s${l}" style="flex:${n[i]}"><b>${n[i]}</b>${t}</div>`:'').join('')}</div>`:'')
+    +(('Notification' in window)&&Notification.permission==='default'&&n[0]+n[1]?'<button class="btn ghost" data-act="notif">🔔 開啟到期通知</button>':'');
+  $('fp').innerHTML=P&&P['95']?`<div class="fp">${['92','95','98'].map(g=>`<div class="${g===v.fuel?'on':''}"><span>${g}</span><b>${P[g]!=null?(+P[g]).toFixed(1):'—'}</b></div>`).join('')}<small>中油 ${esc(P.effective||P.updated||'')}</small></div>`:'';
+  $('list').innerHTML=rows.map(({it,c})=>`<div class="card"><div class="row"><b class="nm">${CATS[it.cat]?CATS[it.cat][1]:''} ${esc(it.name)}</b><span class="pill p${c.lv}">${LBL[c.lv]}</span></div>
+  ${c.lv>-1?`<div class="bar"><i class="f${c.lv}" style="width:${Math.max(4,c.f*100)}%"></i></div><div class="big">${c.t.join('　｜　')}</div>`:'<div class="mut" style="margin-top:6px">尚未設定上次保養，點「設定」補上</div>'}
+  <div class="acts"><button class="btn" data-act="rec" data-id="${it.id}">記一筆</button><button class="btn" data-act="item" data-id="${it.id}">⚙ 設定</button></div></div>`).join('');
+}
+
+/* ===== 圖表 ===== */
+function renderStats(v){
+  const L=S.logs.filter(l=>l.vid===v.id),by={};
+  L.forEach(l=>by[l.cat]=(by[l.cat]||0)+l.cost);
+  const spend=L.reduce((a,l)=>a+l.cost,0),buy=+v.buyPrice||0,total=buy+spend;
+  const segs=[...(buy?[['購車',BUY,buy,'🏍️']]:[]),...Object.keys(CATS).filter(c=>by[c]).map(c=>[CATS[c][0],CATS[c][2],by[c],CATS[c][1]])];
+  const dist=Math.max(0,v.odo-(v.buyKm||0)),own=v.buyDate?Math.max(0,-days(pd(v.buyDate))):null;
+  const t=today(),sumP=p=>L.filter(l=>l.date.startsWith(p)).reduce((a,l)=>a+l.cost,0);
+  /* 每月堆疊長條圖 */
+  const d0=new Date(),ms=[];for(let i=11;i>=0;i--){const d=new Date(d0.getFullYear(),d0.getMonth()-i,1);ms.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
+  const md=ms.map(m=>{const o={};L.filter(l=>l.date.startsWith(m)).forEach(l=>o[l.cat]=(o[l.cat]||0)+l.cost);return o});
+  const tot=md.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),mx=Math.max(...tot,1),k=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
+  let bars=`<svg viewBox="0 0 360 200" role="img" aria-label="每月花費長條圖"><line class="gl" x1="0" x2="360" y1="170" y2="170"/><line class="gl" x1="0" x2="360" y1="95" y2="95" stroke-dasharray="3 4"/>`;
+  md.forEach((o,i)=>{let y=170;const x=12+i*28;Object.keys(CATS).forEach(c=>{if(!o[c])return;const h=o[c]/mx*140;y-=h;bars+=`<rect x="${x}" y="${y}" width="22" height="${h}" fill="${CATS[c][2]}" rx="2"/>`});
+    if(tot[i])bars+=`<text class="lb" x="${x+11}" y="${y-4}" text-anchor="middle">${k(tot[i])}</text>`;
+    bars+=`<text class="ax" x="${x+11}" y="187" text-anchor="middle">${+ms[i].slice(5)}月</text>`});
+  bars+='</svg>';
+  /* 油耗折線圖 */
+  const F=L.filter(l=>l.cat==='fuel'&&l.liters>0).sort((a,b)=>a.km-b.km),E=[];
+  for(let i=1;i<F.length;i++){const d=F[i].km-F[i-1].km;if(d>0)E.push(d/F[i].liters)}
+  const e=E.slice(-15);let line='<p class="mut">連續加油 2 次以上（每次加滿）就會出現油耗曲線。</p>';
+  if(e.length>=2){
+    const lo=Math.min(...e)-1,hi=Math.max(...e)+1,avg=e.reduce((a,b)=>a+b,0)/e.length,X=i=>24+i*(312/(e.length-1)),Y=x=>120-(x-lo)/(hi-lo)*100;
+    line=`<svg viewBox="0 0 360 140" role="img" aria-label="油耗折線圖"><line class="gl" x1="24" x2="340" y1="${Y(avg)}" y2="${Y(avg)}" stroke-dasharray="4 4"/>
+    <polyline fill="none" stroke="#2ec4ff" stroke-width="3" stroke-linejoin="round" points="${e.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/>
+    ${e.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="4" fill="#2ec4ff"/>`).join('')}
+    <text class="lb" x="${X(e.length-1)}" y="${Y(e[e.length-1])-9}" text-anchor="end">${e[e.length-1].toFixed(1)}</text>
+    <text class="ax" x="30" y="${Y(avg)-5}">平均 ${avg.toFixed(1)}</text>
+    <text class="ax" x="0" y="${Y(hi-1)+3}">${(hi-1).toFixed(0)}</text><text class="ax" x="0" y="${Y(lo+1)+3}">${(lo+1).toFixed(0)}</text></svg>`;
   }
-  if(it.monthInt>0&&it.lastDate){
-    const due=addM(it.lastDate,it.monthInt),r=days(due);
-    add(r<0?2:r<=14?1:0,r/(it.monthInt*30),(r<0?`已超過 ${-r} 天`:`還剩 ${r} 天`)+`（${iso(due)}）`);
-  }
-  return{lv,t,ratio};
+  $('stats').innerHTML=`<div class="card"><div class="mut">${esc(v.name)}　買車至今總花費</div><div class="total">${money(total)}</div>
+  ${total?`<div class="sbar">${[['購車',BUY,buy],['使用花費','var(--ac)',spend]].filter(x=>x[2]).map(x=>`<i style="flex:${x[2]};background:${x[1]}"></i>`).join('')}</div>
+  <div class="leg"><div><u style="background:${BUY}"></u>🏍️ 購車 ${money(buy)}</div><div><u style="background:var(--ac)"></u>🔧 使用花費 ${money(spend)}</div></div>`:'<p class="mut">還沒有任何紀錄，點「＋ 記一筆」開始。填入購車價格，總花費才完整。</p>'}
+  ${spend?`<h3 style="margin-top:16px">使用花費去哪了</h3><div class="sbar">${segs.filter(s=>s[0]!=='購車').map(s=>`<i style="flex:${s[2]};background:${s[1]}"></i>`).join('')}</div><div class="leg">${segs.filter(s=>s[0]!=='購車').map(s=>`<div><u style="background:${s[1]}"></u>${s[3]} ${money(s[2])}・${Math.round(s[2]/spend*100)}%</div>`).join('')}</div>`:''}
+  <div class="sub">已騎 ${fmt(dist)} km${own!==null?`　持有 ${fmt(own)} 天`:''}</div></div>
+  <div class="kpis"><div><span>本月</span><b>${money(sumP(t.slice(0,7)))}</b></div><div><span>今年</span><b>${money(sumP(t.slice(0,4)))}</b></div><div><span>每公里成本</span><b>${dist>0&&spend?'$'+(spend/dist).toFixed(1):'—'}</b></div></div>
+  <div class="card"><h3>每月花費（近 12 個月）</h3>${bars}<div class="leg">${Object.keys(CATS).map(c=>`<div><u style="background:${CATS[c][2]}"></u>${CATS[c][0]}</div>`).join('')}</div></div>
+  <div class="card"><h3>⛽ 油耗 km/L</h3>${line}</div>`;
 }
 
-function renderHome(){
-  $('odo').value=S.odo;
-  $('odoSub').textContent='更新於 '+S.odoDate;
-  const rows=S.items.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.lv-a.c.lv||a.c.ratio-b.c.ratio);
-  $('list').innerHTML=rows.map(({it,c})=>{
-    const cyc=[it.kmInt>0?`每 ${it.kmInt.toLocaleString()} km`:'',it.monthInt>0?`每 ${it.monthInt} 個月`:''].filter(Boolean).join('、')||'不提醒';
-    return `<div class="card l${c.lv}">
-      <div class="row"><b>${esc(it.name)}</b><span class="pill p${c.lv}">${LBL[c.lv]}</span></div>
-      ${c.t.map(x=>`<div class="big">${x}</div>`).join('')||'<div class="mut">尚無上次保養資料，點「設定」補上</div>'}
-      <div class="mut sm">週期：${cyc}</div>
-      <div class="mut sm">上次：${it.lastKm!=null?it.lastKm.toLocaleString()+' km':'—'}　${it.lastDate||'—'}</div>
-      <div class="acts"><button class="btn" data-rec="${it.id}">記一筆</button><button class="btn" data-edit="${it.id}">設定</button></div>
-    </div>`}).join('');
-  let w='';
-  const le=+localStorage.getItem('moto:lastExport')||0;
-  if(S.logs.length&&(Date.now()-le)/864e5>30)w=`<div class="banner">⚠ ${le?'超過 30 天':'尚未'}備份，請到「備份」匯出 JSON。</div>`;
-  $('warn').innerHTML=w;
+/* ===== 明細 ===== */
+function renderLog(v){
+  $('fchips').innerHTML=[['all','全部'],...Object.keys(CATS).map(c=>[c,CATS[c][1]+' '+CATS[c][0]])].map(([c,n])=>`<button class="chip${c===fcat?' on':''}" data-act="fcat" data-id="${c}">${n}</button>`).join('');
+  const ls=S.logs.filter(l=>l.vid===v.id&&(fcat==='all'||l.cat===fcat)).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km).slice(0,100);
+  $('logs').innerHTML=ls.map(l=>{const c=CATS[l.cat]||CATS.other;return `<div class="lr"><i style="background:${c[2]}33">${c[1]}</i><div class="lm"><b>${esc(l.name)}</b><span>${l.date}・${fmt(l.km)} km${l.liters?'・'+l.liters+' L':''}${l.note?'・'+esc(l.note):''}</span></div><div class="la">${money(l.cost)}</div><button class="x" data-act="del" data-id="${l.id}" aria-label="刪除">✕</button></div>`}).join('')||'<p class="mut">沒有紀錄</p>';
+}
+function renderSet(){
+  $('notifSt').textContent=!('Notification' in window)?'此瀏覽器不支援通知':Notification.permission==='granted'?'目前狀態：已開啟':Notification.permission==='denied'?'目前狀態：被封鎖（請到 Chrome 網站設定開啟）':'目前狀態：未開啟';
+  $('priceSt').textContent=P&&P['95']?`生效日 ${P.effective||'—'}　92：${P['92']}　95：${P['95']}　98：${P['98']}`:'尚未取得油價資料';
+  const le=+localStorage.getItem('moto:lastExport')||0;$('lastExp').textContent=le?'上次匯出：'+iso(new Date(le)):'尚未匯出過。';
+}
+function render(){
+  const v=V();
+  $('chips').innerHTML=S.vehicles.map(x=>`<button class="chip${x.id===v.id?' on':''}" data-act="veh" data-id="${x.id}">${esc(x.name)}</button>`).join('')+'<button class="chip" data-act="veh" data-id="+">＋ 新增車輛</button>';
+  renderHome(v);renderStats(v);renderLog(v);renderSet();
+}
+function show(t){
+  ['home','stats','log','set'].forEach(x=>$('v-'+x).hidden=x!==t);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===t));
+  Q('.fab').hidden=t==='set';scrollTo(0,0);
+}
+const Q=s=>document.querySelector(s);
+
+/* ===== 里程 ===== */
+function updOdo(){
+  const v=V(),raw=$('odoIn').value.trim();if(!raw)return;const n=int(raw);
+  if(n<v.odo&&!confirm(`新里程 ${n} 比目前 ${v.odo} 少，確定要更新？`))return;
+  v.odo=n;v.odoDate=today();save();render();notifyDue();
 }
 
-function renderStats(){
-  const t=today(),ym=t.slice(0,7),y=t.slice(0,4);
-  const sum=f=>S.logs.filter(f).reduce((a,l)=>a+l.cost,0);
-  $('mSum').textContent=money(sum(l=>l.date.startsWith(ym)));
-  $('ySum').textContent=money(sum(l=>l.date.startsWith(y)));
-  const cur=$('fItem').value||'all';
-  $('fItem').innerHTML='<option value="all">全部項目</option>'+S.items.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
-  $('fItem').value=S.items.some(i=>i.id===cur)?cur:'all';
-  const tot=S.items.map(i=>({n:i.name,s:sum(l=>l.itemId===i.id)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
-  $('perItem').innerHTML=tot.map(x=>`<div class="hist"><span>${esc(x.n)}</span><b>${money(x.s)}</b></div>`).join('')||'<p class="mut">還沒有紀錄</p>';
-  const f=$('fItem').value;
-  const nm=l=>(S.items.find(i=>i.id===l.itemId)||{}).name||l.name;
-  const ls=S.logs.filter(l=>f==='all'||l.itemId===f).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km);
-  $('hist').innerHTML=ls.map(l=>`<div class="hist"><div><b>${esc(nm(l))}</b>　${money(l.cost)}<div class="mut sm">${l.date}　${l.km.toLocaleString()} km${l.note?'　'+esc(l.note):''}</div></div><button class="btn danger" data-del="${l.id}">刪除</button></div>`).join('')||'<p class="mut">沒有明細</p>';
+/* ===== 記一筆 ===== */
+function setCat(c){
+  rc=c;const v=V();
+  $('rcats').innerHTML=Object.keys(CATS).map(k=>`<button class="chip${k===c?' on':''}" data-act="rcat" data-id="${k}">${CATS[k][1]} ${CATS[k][0]}</button>`).join('');
+  $('fuelBox').hidden=c!=='fuel';$('nameBox').hidden=c==='fuel';
+  $('rpick').innerHTML=S.items.filter(i=>i.vid===v.id&&i.cat===c).map(i=>`<button class="chip" data-act="pick" data-id="${i.id}">${esc(i.name)}</button>`).join('');
+  $('upBtn').textContent=P&&P[v.fuel]?`帶入中油 ${v.fuel} 牌價 ${P[v.fuel]}`:'帶入中油牌價（尚無資料）';
 }
-
-function renderData(){
-  const le=+localStorage.getItem('moto:lastExport')||0;
-  $('lastExp').textContent=le?'上次匯出：'+iso(new Date(le)):'尚未匯出過。';
-}
-const render=()=>{renderHome();renderStats();renderData()};
-
-/* 分頁 */
-function show(v){
-  ['home','stats','data'].forEach(x=>$('v-'+x).hidden=x!==v);
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
-  $('fab').hidden=v==='data';
-  scrollTo(0,0);
-}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-
-/* 更新里程 */
-$('odoBtn').onclick=()=>{
-  const raw=$('odo').value.trim();if(!raw)return;
-  const v=num(raw);
-  if(v<S.odo&&!confirm(`新里程 ${v} 比目前 ${S.odo} 少，確定要更新？`))return;
-  S.odo=v;S.odoDate=today();save();render();$('odo').blur();
-};
-
-/* 記一筆 */
 function openRec(id){
-  $('rItem').innerHTML=S.items.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')+'<option value="__new">＋ 新增自訂項目…</option>';
-  $('rItem').value=id&&S.items.some(i=>i.id===id)?id:(S.items[0]?S.items[0].id:'__new');
-  $('newBox').hidden=$('rItem').value!=='__new';
-  $('nName').value='';$('nKm').value='0';$('nMo').value='0';
-  $('rKm').value=S.odo||'';$('rCost').value='';$('rDate').value=today();$('rNote').value='';
+  const v=V(),it=S.items.find(i=>i.id===id);
+  setCat(it?it.cat:'fuel');
+  $('rName').value=it?it.name:'';$('rL').value='';$('rP').value=P&&P[v.fuel]?P[v.fuel]:'';
+  $('rKm').value=v.odo||'';$('rCost').value='';$('rDate').value=today();$('rNote').value='';
   $('dRec').showModal();
 }
-$('rItem').onchange=()=>$('newBox').hidden=$('rItem').value!=='__new';
-$('fab').onclick=()=>openRec();
-$('rSave').onclick=()=>{
-  let it;
-  if($('rItem').value==='__new'){
-    const n=$('nName').value.trim();if(!n)return alert('請輸入新項目名稱');
-    it=mk(n,num($('nKm').value),num($('nMo').value));S.items.push(it);
-  }else it=S.items.find(x=>x.id===$('rItem').value);
-  if(!it)return;
+function saveRec(){
+  const v=V(),km=int($('rKm').value),cost=int($('rCost').value),date=$('rDate').value||today();
   if(!$('rKm').value.trim())return alert('請輸入當時里程');
-  const km=num($('rKm').value),cost=num($('rCost').value),date=$('rDate').value||today();
-  S.logs.push({id:uid(),itemId:it.id,name:it.name,km,cost,date,note:$('rNote').value.trim()});
-  if(it.lastKm==null||km>=it.lastKm)it.lastKm=km;
-  if(!it.lastDate||date>=it.lastDate)it.lastDate=date;
-  if(km>S.odo){S.odo=km;S.odoDate=date}
-  save();$('dRec').close();render();
-};
-
-/* 項目設定 */
-let editId=null;
-function openItem(id){
-  editId=id;const it=S.items.find(x=>x.id===id)||{name:'',kmInt:0,monthInt:0,lastKm:null,lastDate:null};
-  $('iTitle').textContent=id?'項目設定':'新增保養項目';
-  $('iName').value=it.name;$('iKm').value=it.kmInt;$('iMo').value=it.monthInt;
-  $('iLastKm').value=it.lastKm??'';$('iLastD').value=it.lastDate||'';
-  $('iDel').hidden=!id;$('dItem').showModal();
+  let name='加油',extra={};
+  if(rc==='fuel'){extra={liters:flt($('rL').value),price:flt($('rP').value)}}
+  else{name=$('rName').value.trim();if(!name)return alert('請輸入項目名稱')}
+  S.logs.push({id:uid(),vid:v.id,cat:rc,name,km,cost,date,note:$('rNote').value.trim(),...extra});
+  if(rc!=='fuel'){
+    let it=S.items.find(i=>i.vid===v.id&&i.name===name);
+    if(!it&&(rc==='maint'||rc==='fee')){it=mkItem(v.id,name,rc,0,0);S.items.push(it)}
+    if(it){if(it.lastKm==null||km>=it.lastKm)it.lastKm=km;if(!it.lastDate||date>=it.lastDate)it.lastDate=date}
+  }
+  if(km>v.odo){v.odo=km;v.odoDate=date}
+  save();$('dRec').close();render();notifyDue();
 }
-$('addItem').onclick=()=>openItem(null);
-$('iSave').onclick=()=>{
-  const n=$('iName').value.trim();if(!n)return alert('請輸入名稱');
-  let it=S.items.find(x=>x.id===editId);
-  if(!it){it=mk(n,0,0);S.items.push(it)}
-  it.name=n;it.kmInt=num($('iKm').value);it.monthInt=num($('iMo').value);
-  it.lastKm=$('iLastKm').value.trim()?num($('iLastKm').value):null;
-  it.lastDate=$('iLastD').value||null;
-  save();$('dItem').close();render();
-};
-$('iDel').onclick=()=>{
-  if(!confirm('刪除此項目？（歷史花費紀錄會保留在「全部項目」）'))return;
-  S.items=S.items.filter(x=>x.id!==editId);save();$('dItem').close();render();
-};
-
-/* 列表按鈕 */
-$('list').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rec)openRec(b.dataset.rec);
-  if(b.dataset.edit)openItem(b.dataset.edit);
-};
-$('fItem').onchange=renderStats;
-$('hist').onclick=e=>{
-  const b=e.target.closest('[data-del]');if(!b||!confirm('刪除這筆紀錄？'))return;
-  const l=S.logs.find(x=>x.id===b.dataset.del);
-  S.logs=S.logs.filter(x=>x.id!==l.id);
-  const it=S.items.find(x=>x.id===l.itemId),r=S.logs.filter(x=>x.itemId===l.itemId);
+function delLog(id){
+  if(!confirm('刪除這筆紀錄？'))return;
+  const l=S.logs.find(x=>x.id===id);S.logs=S.logs.filter(x=>x.id!==id);
+  const it=S.items.find(i=>i.vid===l.vid&&i.name===l.name),r=S.logs.filter(x=>x.vid===l.vid&&x.name===l.name&&x.cat!=='fuel');
   if(it&&r.length){it.lastKm=Math.max(...r.map(x=>x.km));it.lastDate=r.map(x=>x.date).sort().pop()}
   save();render();
-};
+}
 
-/* 匯出／匯入 */
-$('exp').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'moto-log',version:1,exportedAt:new Date().toISOString(),...S},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`moto-backup-${today()}.json`;
+/* ===== 保養項目 ===== */
+function openItem(id){
+  editId=id||null;const it=S.items.find(x=>x.id===id)||{name:'',cat:'maint',kmInt:0,monthInt:0,lastKm:null,lastDate:null};
+  $('iTitle').textContent=id?'項目設定':'新增保養項目';
+  $('iName').value=it.name;$('iCat').value=it.cat;$('iKm').value=it.kmInt;$('iMo').value=it.monthInt;
+  $('iLastKm').value=it.lastKm??'';$('iLastD').value=it.lastDate||'';$('iDel').hidden=!id;$('dItem').showModal();
+}
+function saveItem(){
+  const n=$('iName').value.trim();if(!n)return alert('請輸入名稱');
+  let it=S.items.find(x=>x.id===editId);if(!it){it=mkItem(V().id,n,'maint',0,0);S.items.push(it)}
+  Object.assign(it,{name:n,cat:$('iCat').value,kmInt:int($('iKm').value),monthInt:int($('iMo').value),
+    lastKm:$('iLastKm').value.trim()?int($('iLastKm').value):null,lastDate:$('iLastD').value||null});
+  save();$('dItem').close();render();notifyDue();
+}
+function delItem(){if(!confirm('刪除此項目？（歷史花費會保留）'))return;S.items=S.items.filter(x=>x.id!==editId);save();$('dItem').close();render()}
+
+/* ===== 車輛 ===== */
+function openV(id){
+  editVid=id||null;const v=S.vehicles.find(x=>x.id===id)||{name:'',model:'',buyDate:'',buyPrice:'',buyKm:0,odo:0,fuel:'95'};
+  $('vTitle').textContent=id?'愛車資料':(S.vehicles.length?'新增車輛':'先來認識你的愛車');
+  $('vName').value=v.name;$('vModel').value=v.model||'';$('vDate').value=v.buyDate||'';$('vPrice').value=v.buyPrice||'';
+  $('vBuyKm').value=v.buyKm||0;$('vOdo').value=v.odo||0;$('vFuel').value=v.fuel||'95';$('vDel').hidden=!id;$('dV').showModal();
+}
+function saveV(){
+  const n=$('vName').value.trim();if(!n)return alert('請幫愛車取個名字');
+  let v=S.vehicles.find(x=>x.id===editVid);const isNew=!v,odo=int($('vOdo').value);
+  if(isNew){v={id:uid(),odoDate:today()};S.vehicles.push(v);S.items.push(...defItems(v.id))}
+  else if(odo!==v.odo)v.odoDate=today();
+  Object.assign(v,{name:n,model:$('vModel').value.trim(),buyDate:$('vDate').value,buyPrice:int($('vPrice').value),buyKm:int($('vBuyKm').value),odo,fuel:$('vFuel').value});
+  if(isNew)S.cur=v.id;save();$('dV').close();render();
+}
+function delV(){
+  if(!confirm('確定刪除這台車與它所有紀錄？此動作無法復原，建議先匯出備份。'))return;
+  S.items=S.items.filter(i=>i.vid!==editVid);S.logs=S.logs.filter(l=>l.vid!==editVid);
+  S.vehicles=S.vehicles.filter(v=>v.id!==editVid);S.cur=(S.vehicles[0]||{}).id||null;save();$('dV').close();
+  S.vehicles.length?render():(render0(),openV());
+}
+function render0(){['hero','alerts','fp','list','stats','logs','chips'].forEach(i=>$(i).innerHTML='')}
+
+/* ===== 通知 ===== */
+async function saveDue(){
+  try{const due=[];S.vehicles.forEach(v=>S.items.filter(i=>i.vid===v.id&&i.monthInt>0&&i.lastDate).forEach(i=>due.push({n:v.name+' '+i.name,d:iso(addM(i.lastDate,i.monthInt))})));
+    await (await caches.open('moto-meta')).put('due.json',new Response(JSON.stringify(due)))}catch(e){}
+}
+async function notifyDue(force){
+  saveDue();
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const lines=[];S.vehicles.forEach(v=>S.items.filter(i=>i.vid===v.id).forEach(i=>{const c=calc(i,v);if(c.lv>=1)lines.push(`${v.name}：${i.name}${c.lv===2?' 已過期':' 快到了（'+c.t.join('、')+'）'}`)}));
+  if(!lines.length||(!force&&localStorage.getItem('moto:notified')===today()))return;
+  localStorage.setItem('moto:notified',today());
+  try{(await navigator.serviceWorker.ready).showNotification('愛車日誌：保養提醒',{body:lines.join('\n'),icon:'icon-192.png',badge:'icon-192.png',tag:'due'})}catch(e){}
+}
+async function enableNotif(){
+  if(!('Notification' in window))return alert('這個瀏覽器不支援通知');
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){renderSet();return alert('通知被拒絕，請到 Chrome 的網站設定開啟通知權限')}
+  try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.register('due-check',{minInterval:12*36e5})}catch(e){}
+  render();alert('已開啟。有項目快到期或過期時，打開 App 就會通知你。');notifyDue(true);
+}
+
+/* ===== 備份 ===== */
+function exportData(){
+  const b=new Blob([JSON.stringify({app:'moto-log',exportedAt:new Date().toISOString(),...S},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`moto-backup-${today()}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  localStorage.setItem('moto:lastExport',Date.now());render();
-};
-$('imp').onclick=()=>$('file').click();
+  localStorage.setItem('moto:lastExport',Date.now());renderSet();
+}
 $('file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
-    const d=JSON.parse(await f.text());
-    if(!Array.isArray(d.items)||!Array.isArray(d.logs)||typeof d.odo!=='number')throw 0;
-    if(!confirm(`將以備份檔覆蓋目前資料（${d.items.length} 個項目、${d.logs.length} 筆紀錄），確定？`))return;
-    S={odo:d.odo,odoDate:d.odoDate||today(),items:d.items,logs:d.logs};save();render();show('home');alert('還原完成');
+    let d=JSON.parse(await f.text());
+    if(!Array.isArray(d.vehicles)){if(Array.isArray(d.items)&&typeof d.odo==='number')d=fromV1(d);else throw 0}
+    if(!confirm(`將以備份檔覆蓋目前資料（${d.vehicles.length} 台車、${d.logs.length} 筆紀錄），確定？`))return;
+    S={v:2,cur:d.cur||(d.vehicles[0]||{}).id,vehicles:d.vehicles,items:d.items||[],logs:d.logs||[]};
+    save();S.vehicles.length?render():render0();show('home');alert('還原完成');
   }catch(err){alert('檔案格式不正確，無法匯入。')}
 };
 
-render();
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(ok=>$('persist').textContent=ok?'已向瀏覽器要求保留資料（不會被自動清除）。':'');
+/* ===== 全域點擊 ===== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id;
+  const m={tab:()=>show(id),veh:()=>id==='+'?openV():(S.cur=id,save(),render()),editV:()=>openV(V().id),odo:updOdo,
+    rec:()=>openRec(id),rcat:()=>setCat(id),pick:()=>{$('rName').value=S.items.find(i=>i.id===id).name},
+    usePrice:()=>{const v=V();if(P&&P[v.fuel]){$('rP').value=P[v.fuel];fuelCost()}else alert('還沒有油價資料，請手動輸入單價')},
+    saveRec,item:()=>openItem(id),newItem:()=>openItem(),saveItem,delItem,saveV,delV,del:()=>delLog(id),
+    fcat:()=>{fcat=id;renderLog(V())},notif:enableNotif,exp:exportData,imp:()=>$('file').click(),close:()=>b.closest('dialog').close()};
+  if(m[b.dataset.act])m[b.dataset.act]();
+});
+const fuelCost=()=>{$('rCost').value=Math.round(flt($('rL').value)*flt($('rP').value))||''};
+$('rL').oninput=$('rP').oninput=fuelCost;
+
+/* ===== 啟動 ===== */
+if(S.vehicles.length)render();else{render0();openV()}
+fetch('prices.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(p=>{if(p&&p['95']){P=p;localStorage.setItem('moto:prices',JSON.stringify(p));if(S.vehicles.length)render()}}).catch(()=>{});
+notifyDue();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>

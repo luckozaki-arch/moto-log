@@ -1,7 +1,7 @@
 {
-  "name": "機車保養記",
-  "short_name": "機車保養",
-  "description": "機車保養提醒與花費紀錄",
+  "name": "愛車日誌",
+  "short_name": "愛車日誌",
+  "description": "機車保養提醒、油耗與總花費紀錄",
   "lang": "zh-TW",
   "start_url": "./index.html",
   "scope": "./",
@@ -9,8 +9,8 @@
   "display": "standalone",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "portrait",
-  "background_color": "#101214",
-  "theme_color": "#101214",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
